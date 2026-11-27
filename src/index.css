@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --page: #f6f4f0;
+  --ink: #171412;
+  --muted: #77716e;
+  --accent: #ff4829;
+  --surface: #ede8df;
+  --line: rgb(23 20 18 / 0.15);
+  color-scheme: light;
+}
+
+.dark {
+  --page: #14120f;
+  --ink: #f6f4f0;
+  --muted: #a9a29a;
+  --accent: #ff6a4d;
+  --surface: #1f1c18;
+  --line: rgb(246 244 240 / 0.15);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--page);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+}

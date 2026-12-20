@@ -17,20 +17,25 @@ const CERTIFICATIONS = [
 
 export default function Certifications() {
   return (
-    <SectionShell id="certifications" eyebrow="Certifications" title="Credentials">
-      <div className="grid gap-px bg-[#171412]/15 md:grid-cols-2">
-        {CERTIFICATIONS.map((cert) => (
-          <div key={cert.name} className="flex flex-col bg-[#f6f4f0] p-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ff4829]">
+    <SectionShell id="certifications" eyebrow="Certifications" title="*Credentials*">
+      <div className="grid gap-px bg-[var(--line)] md:grid-cols-2">
+        {CERTIFICATIONS.map((cert, index) => (
+          <div
+            key={cert.name}
+            className="group relative flex flex-col overflow-hidden bg-[var(--page)] p-8 transition-colors duration-500 hover:bg-[var(--paper)] md:p-12"
+          >
+            <span className="serif-accent absolute right-8 top-6 text-6xl text-[var(--accent)]/20 transition-colors duration-500 group-hover:text-[var(--accent)]/60">
+              0{index + 1}
+            </span>
+
+            <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+              <span className="h-px w-6 bg-[var(--accent)]" />
               {cert.issuer} / {cert.date}
             </p>
-            <h3 className="mt-3 text-xl font-black uppercase leading-tight tracking-[-0.02em]">
-              {cert.name}
-            </h3>
-            <p className="mt-4 flex items-center gap-3 text-sm text-[#77716e]">
-              <span className="h-[2px] w-4 bg-[#ff4829]" />
-              {cert.note}
-            </p>
+
+            <h3 className="display mt-6 pr-16 text-2xl md:text-3xl">{cert.name}</h3>
+
+            <p className="mt-6 text-sm leading-relaxed text-[var(--muted)]">{cert.note}</p>
           </div>
         ))}
       </div>

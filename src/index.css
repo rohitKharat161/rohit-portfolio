@@ -2,26 +2,54 @@
 
 :root {
   --page: #f6f4f0;
+  --paper: #fbf9f5;
   --ink: #171412;
-  --muted: #77716e;
+  --muted: #6f6a66;
   --accent: #ff4829;
-  --surface: #ede8df;
-  --line: rgb(23 20 18 / 0.15);
+  --surface: #ece7df;
+  --line: rgb(23 20 18 / 0.12);
+  --line-strong: rgb(23 20 18 / 0.28);
   color-scheme: light;
-}
-
-.dark {
-  --page: #14120f;
-  --ink: #f6f4f0;
-  --muted: #a9a29a;
-  --accent: #ff6a4d;
-  --surface: #1f1c18;
-  --line: rgb(246 244 240 / 0.15);
-  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle paper grain over the whole page, editorial feel */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Display heading style, used by section titles */
+.display {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+
+/* Italic serif accent for emphasis words */
+.serif-accent {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -34,9 +62,4 @@ html {
 ::selection {
   background: var(--accent);
   color: var(--page);
-}
-
-body {
-  background: var(--page);
-  color: var(--ink);
 }

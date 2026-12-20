@@ -27,23 +27,26 @@ const JOBS = [
 
 export default function Experience() {
   return (
-    <SectionShell id="experience" eyebrow="Experience" title="Where I have worked">
-      <div className="grid gap-px bg-[#171412]/15">
-        {JOBS.map((job) => (
-          <div key={job.role} className="grid gap-6 bg-[#f6f4f0] py-10 md:grid-cols-[1fr_2fr]">
+    <SectionShell id="experience" eyebrow="Experience" title="Where I have *worked*">
+      <div className="grid gap-px bg-[var(--line)]">
+        {JOBS.map((job, index) => (
+          <div
+            key={job.role}
+            className="group grid gap-8 bg-[var(--page)] py-12 transition-colors duration-500 hover:bg-[var(--paper)] md:grid-cols-[1fr_2fr] md:gap-16"
+          >
             <div>
-              <h3 className="text-2xl font-black uppercase tracking-[-0.02em]">{job.role}</h3>
-              <p className="mt-2 text-sm text-[#77716e]">
-                {job.company}
-              </p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff4829]">
+              <p className="serif-accent text-2xl text-[var(--accent)]">0{index + 1}</p>
+              <h3 className="display mt-3 text-3xl md:text-4xl">{job.role}</h3>
+              <p className="mt-3 text-sm text-[var(--ink)]/80">{job.company}</p>
+              <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 {job.location} / {job.period}
               </p>
             </div>
-            <ul className="space-y-3 text-[15px] leading-relaxed text-[#171412]/80">
+
+            <ul className="space-y-4 text-[15px] leading-relaxed text-[var(--ink)]/80">
               {job.points.map((point) => (
-                <li key={point} className="flex gap-3">
-                  <span className="mt-2.5 h-[2px] w-4 shrink-0 bg-[#ff4829]" />
+                <li key={point} className="flex gap-4">
+                  <span className="mt-3 h-px w-6 shrink-0 bg-[var(--accent)] transition-all duration-500 group-hover:w-10" />
                   {point}
                 </li>
               ))}

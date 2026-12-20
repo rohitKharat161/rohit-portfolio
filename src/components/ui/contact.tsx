@@ -6,8 +6,7 @@ export default function Contact() {
       <div className="grid gap-px bg-[#171412]/15 md:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col bg-[#f6f4f0] p-8">
           <p className="max-w-xl text-lg leading-relaxed text-[#171412]/80">
-            Main entry-level Cloud aur DevOps opportunities dhoondh raha hoon. Agar aapki team mein
-            mere skills fit hote hain, to zaroor baat karein.
+            I am looking for entry-level Cloud and DevOps opportunities. If my skills align with your team's requirements, I would be happy to connect and discuss potential opportunities.
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
